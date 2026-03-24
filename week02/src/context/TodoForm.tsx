@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useTodo } from "../components/TodoContext";
+import { useTheme } from "./ThemeContext";
 
 const TodoForm = () => {
     const [input, setInput] = useState<string>("");
     const { addTodo } = useTodo();
+    const { isDarkMode } = useTheme();
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
         e.preventDefault();
@@ -21,7 +23,9 @@ const TodoForm = () => {
                 value={input}
                 onChange={(e): void => setInput(e.target.value)}
                 type="text"
-                className="todo-container__input"
+                className={`todo-container__input ${
+                isDarkMode ? "bg-gray-700 text-white placeholder-gray-300" : ""
+                }`}
                 placeholder="할 일 입력"
                 required
             />
